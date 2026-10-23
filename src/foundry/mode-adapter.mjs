@@ -16,12 +16,17 @@ export function castingUsage(item){const transaction=active.get(item.actor);retu
 export function mergeCastingMode(activity,patch){const transaction=active.get(activity.actor);if(!transaction||transaction.itemId!==activity.item.id)throw Error('Kein aktiver Castingvorgang.');transaction.mode={...transaction.mode,...patch};return transaction.mode;}
 
 export function attachCastingMode(effect) {
-  const transaction=active.get(effect.parent);
-  if(!transaction?.mode || effect.flags?.n5eb?.item?.id!==transaction.itemId || !effect.flags?.n5eb?.concentration) return;
-  const data=effect.flags.n5eb.concentration,item=transaction.item??effect.parent.items.get(transaction.itemId);
-  const cost=transaction.mode.upkeepChakraCost??data.chakraCost;
-  const baseline=nativeMaintainCost(item.system,{rank:data.rank,cost});
-  effect.updateSource({"flags.n5eb.concentration.maintainCost":baseline,[`flags.${MODULE_ID}.castingMode`]:transaction.mode});
+  const transaction=active.get(effect.parent),data=effect.flags?.n5eb?.concentration;
+  if(!transaction || effect.flags?.n5eb?.item?.id!==transaction.itemId || !data) return;
+  const patch={},config=transaction.config,paid=config?.chakra?.cost;
+  // Pool entries have already been consumed. Never recalculate the paid amount here.
+  if((config?.consume===true||config?.consume?.chakra===true)&&Number.isFinite(paid)&&paid>=0&&data.chakraCost!==paid)patch['flags.n5eb.concentration.chakraCost']=paid;
+  if(transaction.mode){
+    const item=transaction.item??effect.parent.items.get(transaction.itemId),cost=transaction.mode.upkeepChakraCost??data.chakraCost;
+    patch['flags.n5eb.concentration.maintainCost']=nativeMaintainCost(item.system,{rank:data.rank,cost});
+    patch['flags.'+MODULE_ID+'.castingMode']=transaction.mode;
+  }
+  if(Object.keys(patch).length)effect.updateSource(patch);
 }
 
 export function installModeAdapter(game,types) {

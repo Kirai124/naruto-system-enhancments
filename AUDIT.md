@@ -1,3 +1,15 @@
+# QA-0172 · BUG · Konzentrations-Zahlungsbetrag nach Poolverbrauch
+
+Bei Shards + Recovery + bezahltem Molding wurden 8 Chakra bezahlt und auf der Chatkarte korrekt gespeichert; die Konzentration speicherte jedoch 10, weil ihr Betrag nach dem Poolverbrauch erneut berechnet wurde. Korrektur: bestätigten Betrag aus config.chakra.cost im aktiven Castingvorgang übernehmen; separate Unterhaltsbasis behalten. Zwei neue Regressionen und nativer Nachtest bestätigen Zahlung/Chat/Konzentration 8 sowie Unterhalt 3. Kein erneuter Ressourcenabzug. Dateien: src/foundry/mode-adapter.mjs, tests/concentration-payment.test.mjs im Entwicklungsprojekt.
+
+# Allgemeine Klassenprüfung · 23.10.2026
+
+CLASS-QA-01 · BUG · Öffentliche Vorschau/Feature-Auswahl und CM-Sperre hängen teilweise an globalem game; fehlende Folgecast-Tickets können vorzeitig dereferenziert werden. Reusable Fix: explizite Umgebung und frühzeitige Voraussetzungen prüfen. Lokal korrigiert.
+
+CLASS-QA-02 · POTENTIAL ISSUE / Kompatibilität · Fremde Castingdialoge ohne Actor-Aktivität und noch nicht angebundene Schadensaktivitäten dürfen nicht an optionalen Klassenfeldern/Effekten scheitern. Defensive Guards und iterable Sammlung lokal geprüft.
+
+CLASS-QA-03 · WORKING AS INTENDED · Vier Klassenfenster und 20 native Kostenvergleiche/20 Unterhaltsvorschauen in test12 ohne Ressourcen-/Quellmutation. 243/243 Tests. Keine Vollprüfung jeder Unterklasse; genaue Belege und Grenzen: CLASS-QA.md.
+
 # Vier-Klassen-Zwischenstand · 0.17.1
 
 - **UI-01 · QUALITY OF LIFE · P1:** verstreute Sheet-Aktionsflächen. Betroffene Renderer in src/ui und src/foundry registrieren Panels in einer gemeinsamen klassenbezogenen Registry. Erwartet: ein Button je vorhandener aktiver Klasse, gleiche ausführbare Aktionen im Fenster. Tatsächlich an vier Testfiguren geprüft, keine Ressourcenänderung beim Öffnen. Wiederverwendbar für weitere Klassen.

@@ -1,3 +1,11 @@
+# 0.17.2 · gezielte Klassenabläufe
+
+Zusätzlich zur allgemeinen Klassenprüfung native Zahlungs-, Effekt- und Zielabläufe auf eigenen Testfiguren in test12 ausgeführt. Fehler im Konzentrations-Zahlungs-Snapshot gefunden, korrigiert und nativ nachgeprüft. Exakter Umfang, automatisch beantwortete Bestätigungen und Grenzen: [WORKFLOW-QA-0.17.2.md](WORKFLOW-QA-0.17.2.md).
+
+# Unveröffentlicht · allgemeine Klassenprüfung 23.10.2026
+
+243/243 Tests bestanden. Vier Klassenfenster und je fünf Kosten-/Unterhaltsvorschauen in test12 geprüft; Quelldaten und Chakra unverändert, Einstellungen wiederhergestellt, keine Konsolenfehler. Codefehler und veraltete Testfixtures getrennt dokumentiert: [CLASS-QA.md](CLASS-QA.md). Kein vollständiger Unterklassen-/Mehrclienttest und kein neuer Online-Nachweis.
+
 # 0.17.1 · tatsächlich geprüfter Zwischenstand
 
 In test12 / Foundry 14.364 / N5eB 3.1.1 alle vier Klassenfenster gerendert: je ein Launcher, keine alten großen Aktionsflächen, Öffnen ohne Chakra-Verbrauch. Ninjutsu-Shard im Fenster bestätigt: Zähler 0 → 1, Zustand und Anzeige aktualisiert. Suche ohne Treffer geprüft, Ninjutsu-Darstellung visuell geprüft. Native Casts auf vier separaten Klassenfiguren: alle erfolgreich, je genau 5 Chakra und Chatkarte; Taijutsu-Folgeangriff und beide Heilwürfe ausgeführt. Der gemeldete Fehler der älteren Online-Version ist damit nicht online reproduziert oder nachweislich behoben.

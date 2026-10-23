@@ -51,12 +51,14 @@ export function extendCastingDialog(game, activity, usage, dialog, api) {
     }
     async _prepareConsumptionContext(context, options) {
       const result = await super._prepareConsumptionContext(context, options);
+      if(this.activity?.actor){
       addMedicalCastingFields(game,this.activity,this.config,result);addTaijutsuCastingFields(game,this.activity,this.config,result);addDragonSoulFields(game,this.activity,this.config,result);addMartialCombatFields(game,this.activity,this.config,result);addVersatilityFields(game,this.activity,this.config,result);addMartialProfileFields(game,this.activity,this.config,result);
       addWeaponCastingFields(game,this.activity,this.config,result);
       if(game.settings.get(MODULE_ID,'genjutsuClassAutomation')){addGenjutsuCastingFields(this.activity,this.config,result);addPsionicFields(game,this.activity,this.config,result);}
       if(classes&&costs)addClassCastingFields(this.activity,this.config,result);
       if(costs&&game.settings.get(MODULE_ID,'efficientMoldingAutomation'))addMoldingDialogFields(this.activity,this.config,result,{subclassEnabled:game.settings.get(MODULE_ID,'subclassMoldingAutomation')});
-      if(pools)for(const [kind,label] of [['void-shards','Void Shards'],['lightning-motes','Lightning Motes'],['elemental-motes','Elemental Motes'],['blood-vials','Blood Vials'],['rain-blades','Rain Blades'],['traditional-inertia','Traditional Inertia'],['solid-gems','Solid Gems'],['ink-sketches','Ink Sketches']]){
+      }
+      if(pools&&this.activity?.actor)for(const [kind,label] of [['void-shards','Void Shards'],['lightning-motes','Lightning Motes'],['elemental-motes','Elemental Motes'],['blood-vials','Blood Vials'],['rain-blades','Rain Blades'],['traditional-inertia','Traditional Inertia'],['solid-gems','Solid Gems'],['ink-sketches','Ink Sketches']]){
         const choices=poolChoices(this.activity,kind,game.time?.worldTime??0).filter(c=>costs||!['cost','maintain'].includes(c.mode));
         if(!choices.length)continue;
         result.fields.push({value:this.config.n5ese?.pools?.[kind]??'none',name:`n5ese.pools.${kind}`,field:new foundry.data.fields.StringField({label,hint:'Verbrauch erst beim bestätigten Cast. Im selben Zug keine Motes erzeugen und ausgeben; Ausnahmen mit dem GM klären.'}),input:(_field,config)=>foundry.applications.fields.createSelectInput({...config,options:[{value:'none',label:'Keine ausgeben'},...choices]})});result.hasConsumption=true;

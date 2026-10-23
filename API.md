@@ -1,3 +1,7 @@
+# 0.17.2 · Kompatibilität
+
+Die API-Versionsauskunft folgt den von Foundry geladenen Manifestdaten; Offline-Fallback 0.17.2. Feature-Auswahl verwendet die an createAPI übergebene Umgebung. Konzentrationskosten verwenden intern einen bestätigten Zahlungssnapshot; keine neue öffentliche Commit-API und keine zusätzlichen Ressourcenmutationen.
+
 # Klassenfenster · 0.17.1
 
 Die öffentliche API bleibt kompatibel. Martial `getFeatureActions` liefert nun nur Aktionen mit tatsächlich passenden Natur-/Formbedingungen; eine direkte Ausführung einer unpassenden Aktion wird ebenfalls zurückgewiesen. Fenster- und Panel-Registry sind interne UI-Bausteine ohne öffentliche Stabilitätszusage. Keine neue Abhängigkeit zur Class Mod Library.

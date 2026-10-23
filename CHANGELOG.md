@@ -1,3 +1,14 @@
+# 0.17.2 · 23.10.2026
+
+Konzentrations-Zahlungsbetrag aus dem bestätigten Castingvorgang übernehmen, statt nach dem Verbrauch von Pools einen abweichenden Preis zu speichern. Unterhalt bleibt unabhängig. Gezielte lokale Klassenabläufe geprüft; Bericht: WORKFLOW-QA-0.17.2.md. Enthält die nachfolgenden allgemeinen Klassenkorrekturen.
+
+# Unveröffentlicht · Klassenprüfung
+
+- Optionale Kosten-/Stancer-Prüfungen ohne globale Umgebung abgesichert; fehlende Ninjutsu-Folgecast-Tickets sicher abgewiesen.
+- Optionale Klassenfelder bei unvollständigen fremden Castingdialogen übersprungen; Ninjutsu-Schadensboni lesen iterable Effektsammlungen.
+- Feature-Auswahl und CM-Sperre verwenden explizite Umgebung; API-Version folgt geladenem Manifest.
+- 243/243 Tests und vier lokale Klassenfenster/Kostenprüfungen erfolgreich; Grenzen und korrigierte Testfixtures in CLASS-QA.md. Noch nicht veröffentlicht.
+
 # 0.17.1 · 23.10.2026 · Vier Klassenfenster
 
 - Ninjutsu, Genjutsu, Medical-Nin und Taijutsu: je ein kompakter Sheet-Button mit eigenem farbigem Aktionsfenster, Ressourcen, Suche und einklappbaren Gruppen.

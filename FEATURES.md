@@ -1,3 +1,7 @@
+# 0.17.2 · Zahlungs-Snapshot und gezielte Klassenprüfung
+
+Konzentration übernimmt den bestätigten Wirkkostenbetrag aus dem aktiven Castingvorgang, auch wenn Pools bereits verbraucht sind. Unterhaltsbasis bleibt separat. 245 Unit-Tests und 43 native Prüfungen bestanden; kein vollständiger Unterklassentest. Details: WORKFLOW-QA-0.17.2.md.
+
 # Aktuell · 0.17.1
 
 Vier Klassen erhalten eigene Aktionsfenster: Ninjutsu orange, Genjutsu violett, Medical grün, Taijutsu rot. Nur tatsächlich vorhandene Klassen und aktivierte Enhancement-Kategorien erzeugen einen Button. Vorhandene Effekte auf anderen Empfängern und NPCs bleiben erreichbar. Nin-Tai-Naturaktionen werden vor der Anzeige auf konkrete Natur/Form geprüft. [Umfang und Prüfstand](ZWISCHENSTAND-0.17.1.md).

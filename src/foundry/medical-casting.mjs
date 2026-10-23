@@ -6,7 +6,7 @@ import {medicalEnabled,medicalFeature,medicalAbility,isMedical} from '../casting
 import {addElementalCastingFields,prepareElementalCast} from './medical-elemental.mjs';
 
 export function addMedicalCastingFields(game,activity,config,result){
- if(!medicalEnabled(game)||!medicalFeature(activity.actor,'Medical Ninjutsu'))return;
+ if(!medicalEnabled(game)||!medicalFeature(activity?.actor,'Medical Ninjutsu'))return;
  addCombatCastingFields(activity,config,result);addMedicalPowerFields(activity,config,result);addElementalCastingFields(game,activity,config,result);
  if(activity.item.system.jutsu?.keywords?.has('bukijutsu')&&medicalFeature(activity.actor,'Master Of Hexes','Shaman')&&spiritualWeapons(activity.actor).some(w=>w.status==='active')){result.fields.push({name:'n5ese.medicalSpiritualBukijutsu',value:config.n5ese?.medicalSpiritualBukijutsu??false,field:new foundry.data.fields.BooleanField({label:'Master Of Hexes · tatsächlich mit aktiver Spiritual Weapon ausgeführtes Bukijutsu bestätigen'})});result.hasConsumption=true;}if(!isMedical(activity.item))return;
  const fallback=medicalAbility(activity.actor);

@@ -1,5 +1,9 @@
-# 0.17.1 · Vier kompakte Klassenfenster
+# Naruto 5e — System Enhancements 0.17.2
 
-Klassenaktionen, Ressourcen und gespeicherte Vorgänge für Ninjutsu, Genjutsu, Medical und Taijutsu in eigenen farbigen Popups. Korrigiert fremde Nin-Tai-Naturaktionen und enthält die Medical-Fehlerkorrekturen aus 2b02d88.
+- Kosten-/Feature-API und fremde Castingdialoge gegen fehlende Umgebungs-/Aktivitätsdaten abgesichert.
+- Ninjutsu-Folgecast-Tickets und iterable Effektsammlungen sicher verarbeitet.
+- Konzentration speichert den tatsächlich bestätigten Chakra-Preis statt nach verbrauchten Shards erneut zu rechnen; normale Unterhaltsbasis bleibt getrennt.
+- Gezielt lokal geprüft: Shards + Chakra Recovery + bezahlte Moldings, Professor-Chakra, Actualization + Save + Disruption, Scalpel, Mehrzielheilung/Channeled Healing, Preserve Life, Frenzy, Fire Armor und der Zugbeginn-Ressourcenbatch.
+- Klassenfenster aus 0.17.1 bleiben enthalten. Aktionsökonomie bleibt manuell, Automationen opt-in.
 
-Lokale Basis-Casts aller vier Klassen geprüft: je 5 Chakra und Chatkarte. 17 gezielte Tests erfolgreich; 34 ältere Gesamttestfehler und vollständige Gruppenprüfung bleiben offen. Kein Online-Test. Foundry 14.364 / N5eB 3.1.1. Details: ZWISCHENSTAND-0.17.1.md.
+Foundry 14.364 / N5eB 3.1.1. Kein vollständiger Fähigkeitstest und kein Mehrclient-/Produktionsnachweis. Details in CLASS-QA.md und WORKFLOW-QA-0.17.2.md.
