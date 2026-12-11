@@ -16,9 +16,9 @@
   "bugs": "https://github.com/Kirai124/naruto-system-enhancments/issues",
   "changelog": "https://github.com/Kirai124/naruto-system-enhancments/blob/main/CHANGELOG.md",
   "compatibility": {
-    "minimum": "14.364",
-    "verified": "14.364",
-    "maximum": "14.364"
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
   },
   "relationships": {
     "systems": [
@@ -27,7 +27,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "3.1.1",
-          "maximum": "3.1.1"
+          "verified": "3.1.1"
         }
       }
     ]

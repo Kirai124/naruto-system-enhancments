@@ -234,7 +234,10 @@ import {refreshActorPreparation} from './actor-preparation.mjs';
 import {installInfusionDamage} from './infusion-damage.mjs';
 
 export function supportsEnvironment(game) {
-  return game.system.id === "n5eb" && game.system.version === "3.1.1" && game.version === "14.364";
+  // Accept every Foundry v14 build and every n5eb 3.1.x patch instead of one exact build.
+  const generation = Number(game.release?.generation ?? String(game.version).split(".")[0]);
+  const [major, minor] = String(game.system.version ?? "").split(".").map(Number);
+  return game.system.id === "n5eb" && generation === 14 && major === 3 && minor === 1;
 }
 
 Hooks.once("init", () => {

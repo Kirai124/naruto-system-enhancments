@@ -1,7 +1,3 @@
-# 0.17.2 · bestätigten Zahlungsbetrag festhalten
-
-`attachCastingMode` liest für eine passende neu erzeugte Konzentration den endlichen, nichtnegativen Betrag aus der aktiven, Chakra verbrauchenden Usage-Konfiguration. Nach Poolverbrauch wird dafür kein Preis neu berechnet. Modus-Unterhalt benutzt weiter die unabhängige `upkeepChakraCost`-Basis. Nicht passende Effekte und Vorgänge ohne Chakra-Verbrauch erhalten keinen Zahlungs-Override.
-
 # Gemeinsame Klassenfenster · 0.17.1
 
 `src/ui/class-window.mjs` verwaltet eine Registry je Spiel und Klasse, eine ApplicationV2-Instanz je Actor/Klasse sowie Ressourcen und Neudarstellung. `registerClassSheetPanel` führt vorhandene Sheet-Renderer für deren native Zeilendekoration weiter aus, nimmt die Aktionsflächen aber aus dem Sheet. Das Fenster erstellt frische Panels mit denselben Besitzprüfungen und Ausführungsabläufen. NPC- und fremde Empfängerflächen bleiben erhalten. Direkte Medical-Builder verwenden dieselbe Registry; ihre bisherige interne Fassade bleibt kompatibel. `class-windows.css` liefert klassenbezogene Farbakzente.

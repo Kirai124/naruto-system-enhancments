@@ -1,7 +1,7 @@
 import {MODULE_ID} from '../settings/register.mjs';
 import {sourceOf} from './feature-rules.mjs';
 import {TAIJUTSU_CLASS,TAIJUTSU_FEATURES} from './taijutsu-sources.mjs';
-export const taijutsuEnabled=game=>!!game?.settings?.get(MODULE_ID,'taijutsuClassAutomation');
+export const taijutsuEnabled=game=>game.settings.get(MODULE_ID,'taijutsuClassAutomation');
 export function taijutsuLevel(actor){const level=[...(actor?.items??[])].find(i=>i.type==='class'&&sourceOf(i)===TAIJUTSU_CLASS)?.system.levels;return Number.isInteger(level)&&level>=1&&level<=20?level:0;}
 export function taijutsuFeature(actor,name,category){if(actor?.type!=='character'||!taijutsuLevel(actor))return null;const sources=TAIJUTSU_FEATURES.filter(f=>f.name===name&&(!category||f.category===category)&&(!f.level||f.level<=taijutsuLevel(actor)));return [...actor.items].find(i=>i.type==='feat'&&i.dependentOrigin?.active!==false&&sources.some(s=>s.source===sourceOf(i)))??null;}
 export const isTaijutsu=item=>item?.type==='spell'&&(item.system.jutsu?.type==='taijutsu'||item.system.jutsu?.keywords?.has('taijutsu'));

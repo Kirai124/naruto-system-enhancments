@@ -53,7 +53,7 @@ export function createAPI(environment = globalThis.game, dojutsu = createDojutsu
   const maintainRegistry = new ModifierRegistry();
   registerMaintainRules(maintainRegistry);
   registerMedicalCosts(registry,maintainRegistry);
-  const api = Object.freeze({ version: environment?.modules?.get?.(MODULE_ID)?.version ?? "0.17.2", medical:createMedicalAPI(environment), taijutsu:createTaijutsuAPI(environment), capabilities: Object.freeze({ costPreview: true, nativeCastingCosts: true, nativeMaintainCosts: true, featureChoices:true, builtinCastingModes:true, castingCommit: false, castingModes: false, dojutsu: true, ninjutsuTrackerPersistence:true, markTriggers:true,refinedNinjutsu:true,efficientMoldings:true,subclassMoldings:true,ninjutsuClassOptions:true,medicalClassAutomation:true,taijutsuClassAutomation:true }),
+  const api = Object.freeze({ version: "0.17.0", medical:createMedicalAPI(environment), taijutsu:createTaijutsuAPI(environment), capabilities: Object.freeze({ costPreview: true, nativeCastingCosts: true, nativeMaintainCosts: true, featureChoices:true, builtinCastingModes:true, castingCommit: false, castingModes: false, dojutsu: true, ninjutsuTrackerPersistence:true, markTriggers:true,refinedNinjutsu:true,efficientMoldings:true,subclassMoldings:true,ninjutsuClassOptions:true,medicalClassAutomation:true,taijutsuClassAutomation:true }),
     getNinjutsuClassOptions:activity=>classOptions(activity).map(({name,limited,multiple,choices})=>({name,limited,multiple,choices:choices.map(c=>({...c}))})),
     getNinjutsuSelection:(actor,key)=>selectionIds(actor,key),
     configureNinjutsuSelection:(actor,key)=>configureNinjutsuSelection(environment,actor,key),
@@ -108,7 +108,7 @@ export function createAPI(environment = globalThis.game, dojutsu = createDojutsu
     unregisterMaintainModifier: id => maintainRegistry.unregister(id),
     listMaintainModifiers: () => maintainRegistry.list(),
     calculateMaintainCost: context => calculateMaintainCost(maintainRegistry,context),
-    configureFeatureChoice: item => configureFeatureChoice(environment,item),
+    configureFeatureChoice: item => configureFeatureChoice(game,item),
     previewMaintainCost: (item, options={}) => {
       const context = buildCastingContext(item, options, nativeChakraCost);
       const cost = options.cost ?? api.previewJutsuCost(item,{...options,ignoreFractureCosts:true,ignoreMoldingCost:true,ignoreMoldingFollowup:true,ignoreMirageGrant:true,ignoreSpecialGrant:true,chakraRecovery:false,ignoreVoidSurcharge:true,ignorePostCostSurcharge:true,rank:context.rank}).finalCost;

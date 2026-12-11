@@ -4,7 +4,7 @@ import {activeMoldingEffect,moldingMarker} from '../effects/molding-effects.mjs'
 import {vortexCondition} from '../casting/subclass-molding-effects.mjs';
 import {withCastingActorLock} from './mode-adapter.mjs';
 
-export function moldingRestriction(activity,effects,game=globalThis.game){
+export function moldingRestriction(activity,effects){
  const components=new Set(activity.item?.system.jutsu?.components??[]),type=activity.item?.system.jutsu?.type;
  if(activity.item?.type!=='spell')return null;
  for(const effect of effects){
@@ -16,7 +16,7 @@ export function moldingRestriction(activity,effects,game=globalThis.game){
 }
 export function installMoldingRestrictions(game){
  Hooks.on('dnd5e.preUseActivity',activity=>{
-  const effects=activity.actor?.effects?.filter(e=>activeMoldingEffect(game,e))??[],reason=moldingRestriction(activity,effects,game);
+  const effects=activity.actor?.effects?.filter(e=>activeMoldingEffect(game,e))??[],reason=moldingRestriction(activity,effects);
   if(reason){ui.notifications.warn(reason);return false;}
  });
 }

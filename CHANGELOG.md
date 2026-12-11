@@ -1,13 +1,7 @@
-# 0.17.2 · 23.10.2026
+# 0.17.2 · 11.12.2026 · Kompatibilitäts-Fix
 
-Konzentrations-Zahlungsbetrag aus dem bestätigten Castingvorgang übernehmen, statt nach dem Verbrauch von Pools einen abweichenden Preis zu speichern. Unterhalt bleibt unabhängig. Gezielte lokale Klassenabläufe geprüft; Bericht: WORKFLOW-QA-0.17.2.md. Enthält die nachfolgenden allgemeinen Klassenkorrekturen.
-
-# Unveröffentlicht · Klassenprüfung
-
-- Optionale Kosten-/Stancer-Prüfungen ohne globale Umgebung abgesichert; fehlende Ninjutsu-Folgecast-Tickets sicher abgewiesen.
-- Optionale Klassenfelder bei unvollständigen fremden Castingdialogen übersprungen; Ninjutsu-Schadensboni lesen iterable Effektsammlungen.
-- Feature-Auswahl und CM-Sperre verwenden explizite Umgebung; API-Version folgt geladenem Manifest.
-- 243/243 Tests und vier lokale Klassenfenster/Kostenprüfungen erfolgreich; Grenzen und korrigierte Testfixtures in CLASS-QA.md. Noch nicht veröffentlicht.
+- Modul war hart auf Foundry-Build 14.364 festgenagelt (module.json **und** Laufzeitprüfung). Auf neueren v14-Builds (z. B. 14.371) wurde es als inkompatibel markiert bzw. die API mit „Unsupported version pair" abgeschaltet.
+- Jetzt: jede Foundry-v14-Version und jedes n5eb 3.1.x wird akzeptiert. Spielmechanik unverändert.
 
 # 0.17.1 · 23.10.2026 · Vier Klassenfenster
 
