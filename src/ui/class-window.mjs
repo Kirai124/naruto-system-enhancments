@@ -4,12 +4,14 @@ import {sourceOf} from '../casting/feature-rules.mjs';
 import {genjutsuLevel,actualizationPool} from '../casting/genjutsu-context.mjs';
 import {medicalLevel,medicalFeature,scalpelState} from '../casting/medical-context.mjs';
 import {taijutsuLevel,taijutsuFeature,martialDie} from '../casting/taijutsu-context.mjs';
+import {weaponLevel,flurryDie,focusBonus} from '../casting/weapon-context.mjs';
 
 export const CLASS_WINDOWS=Object.freeze({
  ninjutsu:{name:'Ninjutsu Specialist',level:ninjutsuLevel,settings:['ninjutsuClassAutomation','ninjutsuTrackers','efficientMoldingAutomation','subclassMoldingAutomation'],icon:'fa-hand-sparkles'},
  genjutsu:{name:'Genjutsu Specialist',level:genjutsuLevel,settings:['genjutsuClassAutomation'],icon:'fa-eye'},
  medical:{name:'Medical-Nin',level:medicalLevel,settings:['medicalClassAutomation'],icon:'fa-kit-medical'},
- taijutsu:{name:'Taijutsu Specialist',level:taijutsuLevel,settings:['taijutsuClassAutomation'],icon:'fa-hand-fist'}
+ taijutsu:{name:'Taijutsu Specialist',level:taijutsuLevel,settings:['taijutsuClassAutomation'],icon:'fa-hand-fist'},
+ weapon:{name:'Weapon Specialist',level:weaponLevel,settings:['weaponClassAutomation'],icon:'fa-khanda'}
 });
 const stores=new WeakMap();
 const store=game=>{if(!stores.has(game))stores.set(game,{panels:new Map(),windows:new Map()});return stores.get(game);};
@@ -28,6 +30,7 @@ export function registerClassSheetPanelForHook(game,kind,selector,label,hook,ren
 export function classResourceSummary(game,actor,kind){
  if(kind==='medical')return ['Chakra Scalpel','Preserve/Take Life','Channeled Healing','Natural Healing'].flatMap(name=>{const u=medicalFeature(actor,name)?.system.uses;return Number.isFinite(u?.max)?[name+' '+u.value+'/'+u.max]:[];}).concat(scalpelState(game,actor)?'Scalpel aktiv':'Scalpel inaktiv');
  if(kind==='taijutsu'){const u=taijutsuFeature(actor,'Martial Adept')?.system.uses;return u?['Martial Dice '+u.value+'/'+u.max,'d'+martialDie(taijutsuLevel(actor))]:[];}
+ if(kind==='weapon'){const level=weaponLevel(actor),chain=actor.getFlag(MODULE_ID,'weaponState')?.chain;return ['Flurry d'+flurryDie(level),'Focus +'+focusBonus(level),...(chain?.active?['Chain '+chain.value]:[])];}
  if(kind==='genjutsu'){const p=actualizationPool(actor);return p?['Actualization '+p.remaining+'/'+p.maximum,'d'+p.die]:[];}
  return [...actor.items].filter(i=>[CHAKRA_RECOVERY,EFFICIENT_MOLDING].includes(sourceOf(i))&&Number.isFinite(i.system.uses?.max)).map(i=>i.name+' '+i.system.uses.value+'/'+i.system.uses.max);
 }

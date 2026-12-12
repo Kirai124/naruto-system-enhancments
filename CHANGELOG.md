@@ -1,3 +1,13 @@
+# 0.18.0 · 12.12.2026 · Weapon Specialist
+
+- Neue Einstellung **Weapon Specialist: Klassenautomation** (standardmäßig aus) und fünftes Klassenfenster.
+- Automatisch beim Würfeln: Weapon Focus +1/+2/+3 auf Angriff und Schaden mit gewählten Waffentypen, Critical Focus (Krit-Schwelle −1/−2/−3 für geübte Waffen und Bukijutsu), Battle Readiness (Vorteil auf Initiative), Samurai Enhanced Strikes (+1 Flurry Die), Iatsu Draw (+Weapon-Specialist-Stufe auf das nächste Bukijutsu).
+- Flurry Techniques mit Zuggrenze und Zusatztechniken: Enhanced Deflection (DR wird automatisch abgezogen, RK-Variante), Perceptive Augmentation (Bewegungseffekt), Chained Reaction, Chakra Strike (Schadenswurf mit Anwenden-Buttons).
+- Chaining Adept (Offensive/Defensive Chain, Chain 2 und 3), Superior Weapon Flurry (Wahlen wirken automatisch).
+- Samurai Form komplett: Frenetic Draw, Riposte, Circle of Protection, Aggressive/Blade/Iatsu/Defensive Draw, Crashing Wave (1er/2er werden neu gewürfelt), Fighting Spirit, Master of Focus.
+- Alle Weapon Forms: begrenzte Formfähigkeiten sind im Fenster nutzbar und werden nach Regeltext bei kurzer/langer/voller Rast wiederhergestellt.
+- Wirkungen enden automatisch (Zugende, eigener Zugbeginn, Ende des nächsten Zuges, 1 Minute).
+
 # 0.17.2 · 11.12.2026 · Kompatibilitäts-Fix
 
 - Modul war hart auf Foundry-Build 14.364 festgenagelt (module.json **und** Laufzeitprüfung). Auf neueren v14-Builds (z. B. 14.371) wurde es als inkompatibel markiert bzw. die API mit „Unsupported version pair" abgeschaltet.

@@ -20,3 +20,12 @@
 .n5ese-class-groups p{font-size:12px;margin:6px 0;overflow-wrap:anywhere}
 .n5ese-class-window [hidden]{display:none!important}
 @media(max-width:700px){.n5ese-class-window{max-width:calc(100vw - 16px)}.n5ese-class-launchers .n5ese-class-launch{flex-basis:100%}}
+.n5ese-class-launch.n5ese-class-weapon,.n5ese-class-weapon .n5ese-class-hero{--n5ese-accent:#c9a227}
+.n5ese-weapon-panel{display:flex;flex-direction:column;gap:6px}
+.n5ese-weapon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.n5ese-weapon-grid>div{display:flex;flex-direction:column;align-items:center;padding:6px;border:1px solid rgba(201,162,39,.45);border-radius:6px;background:rgba(201,162,39,.08)}
+.n5ese-weapon-grid span{font-size:11px;opacity:.8}.n5ese-weapon-grid strong{font-size:16px}
+.n5ese-weapon-actions{display:flex;flex-wrap:wrap;gap:6px}.n5ese-weapon-actions button{flex:1 1 180px;min-height:30px}
+.n5ese-weapon-row{display:flex;align-items:center;gap:6px;font-size:12px;padding:2px 0}.n5ese-weapon-row small{opacity:.7}.n5ese-weapon-row button{margin-left:auto;flex:0 0 auto}
+.n5ese-weapon-note{font-size:11px;opacity:.8}
+.n5ese-weapon-chat p{margin:4px 0 0}

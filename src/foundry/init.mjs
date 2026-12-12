@@ -71,6 +71,8 @@ import {installTaijutsuCasting} from './taijutsu-casting.mjs';
 import {installTaijutsuDefenses} from './taijutsu-defenses.mjs';
 import {installTaijutsuResources} from './taijutsu-resources.mjs';
 import {installTaijutsuPassives} from './taijutsu-passives.mjs';
+import {installWeaponSpecialist} from './weapon-specialist.mjs';
+import {installWeaponSpecialistUI} from '../ui/weapon-specialist.mjs';
 import {installTaijutsuControls} from '../ui/taijutsu-controls.mjs';
 import {installMedicalSharedSaves} from './medical-shared-saves.mjs';
 import {installMedicalProtector} from './medical-protector.mjs';
@@ -288,6 +290,7 @@ Hooks.once("ready", () => {
   installTaijutsuResources(game,CONFIG.Item.dataModels.feat);
   installTaijutsuPassives(game,CONFIG.Actor.dataModels.character,CONFIG.ActiveEffect.documentClass);
   installTaijutsuControls(game);installGuardSlots(game,CONFIG.Actor.documentClass);
+  installWeaponSpecialist(game,CONFIG.Actor.dataModels.character);installWeaponSpecialistUI(game);
   installTaijutsuCasting(game,CONFIG.DND5E?.activityTypes??{});installUnarmedTechnique(game,CONFIG.Actor.documentClass,CONFIG.DND5E?.activityTypes??{});
   installTaijutsuDefenses(game);installTaijutsuSaves(game,CONFIG.Actor.documentClass);installChakraFrenzy(game,CONFIG.Actor.documentClass,CONFIG.DND5E?.activityTypes??{});
   installMedicalSelections(game,CONFIG.Item.dataModels.spell);
